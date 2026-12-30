@@ -6,7 +6,7 @@
 ![Polars](https://img.shields.io/badge/Polars-CD792C?style=flat&logo=polars&logoColor=white)
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chartdotjs&logoColor=white)
 
-A full ETL pipeline that pulls live stock data, runs some financial calculations on it, stores everything in a database, and displays it in a dashboard. Built this to actually understand what a data pipeline looks like end to end — not just a script that prints stuff.
+A full ETL pipeline that pulls daily stock data, runs some financial calculations on it, stores everything in a database, and displays it in a dashboard. Built this to actually understand what a data pipeline looks like end to end — not just a script that prints stuff.
 
 ---
 
@@ -51,19 +51,12 @@ Honestly this project taught me more than I expected:
 | Frontend | `Chart.js` |
 | Container | `Docker` |
 | CI/CD | `GitHub Actions` |
-| Hosting | `Railway` |
-
----
-
-## Live demo
-
-🔗 [stock-pipeline-DEMO](https://stock-pipeline-production.up.railway.app/)
 
 ---
 
 ## Run it locally
 ```bash
-git clone https://github.com/YOUR_USERNAME/stock-pipeline.git
+git clone https://github.com/TalhaMaaz/stock-pipeline.git
 cd stock-pipeline
 
 python3 -m venv venv
@@ -76,7 +69,22 @@ python run_pipeline.py
 python app.py
 ```
 
-Or with Docker:
+Then open http://localhost:5000.
+
+Or with Docker (create the database file first, otherwise Docker makes a folder with that name):
 ```bash
+touch stock_data.db
 docker compose up
 ```
+
+---
+
+## API
+
+| Endpoint | Returns |
+|---|---|
+| `/api/tickers` | The available tickers |
+| `/api/latest` | Latest close and % change for every ticker |
+| `/api/stock/<ticker>` | Full history for one ticker, with moving averages and volatility |
+
+Tickers and the time range (3 months by default) are set in `config.py`.
