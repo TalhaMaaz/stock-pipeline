@@ -88,3 +88,9 @@ docker compose up
 | `/api/stock/<ticker>` | Full history for one ticker, with moving averages and volatility |
 
 Tickers and the time range (3 months by default) are set in `config.py`.
+
+---
+
+## License
+
+[MIT](LICENSE)
